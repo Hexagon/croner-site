@@ -71,7 +71,7 @@ Croner is available for several languages. All implementations use the same [pat
 
 | Language                  | Repository                                                  | Package                                                                                          | Evaluate | Schedule | Describe |
 |---------------------------|-------------------------------------------------------------|--------------------------------------------------------------------------------------------------|:--------:|:--------:|:--------:|
-| JavaScript / TypeScript   | [croner](https://github.com/Hexagon/croner)                 | [npm](https://www.npmjs.com/package/croner), [JSR](https://jsr.io/@hexagon/croner)               |    ✓     |    ✓     |          |
+| JavaScript / TypeScript   | [croner](https://github.com/Hexagon/croner)                 | [npm](https://www.npmjs.com/package/croner), [JSR](https://jsr.io/@hexagon/croner)               |    ✓     |    ✓     |    ✓     |
 | Rust                      | [croner-rust](https://github.com/Hexagon/croner-rust)       | [crates.io](https://crates.io/crates/croner)                                                     |    ✓     |          |    ✓     |
 | Python                    | [croner-py](https://github.com/Hexagon/croner-py)           | [PyPI](https://pypi.org/project/croner/)                                                         |    ✓     |    ✓     |    ✓     |
 | .NET                      | [croner-dotnet](https://github.com/Hexagon/croner-dotnet)   | [NuGet](https://www.nuget.org/packages/Croner)                                                   |    ✓     |    ✓     |    ✓     |
@@ -86,9 +86,9 @@ The usage documentation for JavaScript is on this site. The other implementation
 *   **OCPS 1.0-1.4 compliant**: Supports the [Open Cron Pattern Specification](https://github.com/open-source-cron/ocps), including seconds and year fields, `L` (last), `W` (weekday), `#` (nth occurrence), and `+` (AND logic). DST handling follows Vixie cron instead of the OCPS 1.4 recommendation, the same in every implementation, see [Pattern](/usage/pattern/).
 *   Find next and previous runs, or check if a date matches a pattern.
 *   Target different time zones, with well defined DST behavior.
-*   Schedule functions (all but Rust), with [overrun protection](/usage/examples/#overrun-protection), [error handling](/usage/examples/#error-handling), pause, resume, stop, max runs, minimum interval, and start and stop dates.
+*   Schedule functions (all but Rust), with [overrun protection](/usage/examples/#overrun-protection), [error handling](/usage/examples/#error-handling), pause, resume, stop, max runs, minimum interval, and start and stop dates. In C++, `croner::Ticker` can instead tell your own loop or event loop when a run is due, without threads.
 *   Operates in-memory, with no need for a database or configuration files.
-*   No dependencies in JavaScript, Python, .NET and C++. The Rust crate depends on `chrono` or `jiff` for dates and times, and on `derive_builder` and `strum`.
+*   No dependencies in JavaScript, Python, .NET and C++. The Rust crate depends only on `chrono` or `jiff` for dates and times, and also works in `no_std`.
 
 The JavaScript version also:
 

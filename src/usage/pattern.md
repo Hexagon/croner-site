@@ -40,7 +40,7 @@ All Croner implementations (JavaScript/TypeScript, Rust, Python, .NET and C++) u
 	-   DST handling, the same in every implementation and based on Vixie cron, which deviates from OCPS 1.4 §4.3.1 (see below):
 		-   **Fixed-time jobs**, by default those with a single value in each of seconds, minutes and hours (e.g. `0 30 2 * * *`): A time that occurs twice (DST fall back) runs once, at the first occurrence. A time that doesn't exist (DST spring forward) runs at the first valid time after the gap. In JavaScript that has to be on the same day. In Rust, Python and .NET it is enough that the date matches the day, month and year fields, so when a gap ends at midnight the job can run at 00:00 the next day: `30 23 * * *` in `America/Nuuk` runs at 2024-03-31 00:00, while `30 23 30 * *` has no run in March 2024.
 		-   **Interval jobs**, with a wildcard, step, range or list in seconds, minutes or hours (e.g. `*/5 * * * *` or `0 30 1,2 * * *`): A time that occurs twice runs on both occurrences, so the job keeps running through the repeated hour. A time that doesn't exist is skipped.
-		-   Which jobs are fixed-time jobs differs from Vixie cron. Vixie cron treats a job as wild only when its minute or hour field starts with `*`, so a list or range (e.g. `30 2,14 * * *`) is a fixed-time job there, but an interval job in Croner by default. JavaScript, Rust, Python and .NET have an option, `fixedTimeRule` (see [Options in each language](#options-in-each-language)), whose value `no-wildcard` makes every job without a wildcard (`*` or `?`) or step in seconds, minutes and hours a fixed-time job, closer to Vixie cron. Rust, Python and .NET also have `all`, which makes every job a fixed-time job, as in croner 2.x. C++ has no such option.
+		-   Which jobs are fixed-time jobs differs from Vixie cron. Vixie cron treats a job as wild only when its minute or hour field starts with `*`, so a list or range (e.g. `30 2,14 * * *`) is a fixed-time job there, but an interval job in Croner by default. Every implementation has an option, `fixedTimeRule` (see [Options in each language](#options-in-each-language)), whose value `no-wildcard` makes every job without a wildcard (`*` or `?`) or step in seconds, minutes and hours a fixed-time job, closer to Vixie cron. Rust, Python and .NET also have `all`, which makes every job a fixed-time job, as in croner 2.x (in Rust from the release after 5.0.1).
 		-   Searches for next and previous runs move in real time. They never return a time they have passed, and cover the first pass through a repeated hour before the second.
 
 > [!NOTE]
@@ -62,9 +62,9 @@ All Croner implementations (JavaScript/TypeScript, Rust, Python, .NET and C++) u
 
 > [!NOTE]
 > - Weekday and month names are case-insensitive. Both `MON` and `mon` work.
-> - In Rust, Python and .NET a weekday or month name has to stand alone: `SUN6`, `JANFEB` and `*/FRI` are errors, while `MON-FRI/2`, `JAN,FEB` and `FRI#2` work. `SUN-SUN` is Sunday only.
-> - In Rust, Python and .NET, `L` and `LW` can be combined in a day-of-month list: `L,LW` runs on the last day and on the last weekday of the month.
-> - In Rust, Python and .NET, with Quartz weekday numbering, a day-of-week range whose end is before its start wraps around the week: `SAT-SUN` is Saturday and Sunday, `FRI-MON` Friday to Monday. JavaScript rejects these.
+> - A weekday or month name has to stand alone: `SUN6`, `JANFEB` and `*/FRI` are errors, while `MON-FRI/2`, `JAN,FEB` and `FRI#2` work. `SUN-SUN` is Sunday only. In Rust, names have to stand alone from the release after 5.0.1.
+> - In JavaScript, Rust, Python and .NET, `L` and `LW` can be combined in a day-of-month list: `L,LW` runs on the last day and on the last weekday of the month (in Rust from the release after 5.0.1). C++ rejects `LW` in a list.
+> - In JavaScript, Rust, Python and .NET, with Quartz weekday numbering, a day-of-week range whose end is before its start wraps around the week: `SAT-SUN` is Saturday and Sunday, `FRI-MON` Friday to Monday. C++ rejects these.
 > - When using `L` in the Day of Week field with a range, it affects all specified weekdays. For example, `5-6#L` means the last Friday and Saturday in the month.
 > - The `#` character specifies the "nth" weekday of the month. For example, `5#2` = second Friday, `MON#1` = first Monday.
 > - The `W` character operates within the current month and won't cross month boundaries. If the 1st is a Saturday, `1W` matches Monday the 3rd.
@@ -92,6 +92,6 @@ The options that change how patterns are read have the same meaning in every imp
 | `alternativeWeekdays` | `alternative_weekdays`      | `alternative_weekdays` | `QuartzWeekdays`      | `alternative_weekdays` |
 | `sloppyRanges`        | `sloppy_ranges`             | `sloppy_ranges`        | `LenientSteps`        | `sloppy_ranges`        |
 | `mode`                | `seconds`, `year`           | `mode`                 | `Seconds`, `Year`     | `mode`                 |
-| `fixedTimeRule`       | `fixed_time_rule`           | `fixed_time_rule`      | `FixedTimeRule`       | (none)                 |
+| `fixedTimeRule`       | `fixed_time_rule`           | `fixed_time_rule`      | `FixedTimeRule`       | `fixed_time_rule`      |
 
 In Rust these are set on the `CronParser` builder, and in .NET on `CronParserOptions`. See the documentation of each implementation for all options: [JavaScript](/usage/configuration/), [Rust](https://github.com/Hexagon/croner-rust#configuration), [Python](https://github.com/Hexagon/croner-py#options), [.NET](https://github.com/Hexagon/croner-dotnet#evaluating-patterns-cron) and [C++](https://github.com/Hexagon/croner-cpp#options).

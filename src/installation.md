@@ -33,7 +33,7 @@ const { Cron } = require("croner");
 For Deno, import Croner from JSR:
 
 ```ts
-import { Cron } from "jsr:@hexagon/croner@11.0.0";
+import { Cron } from "jsr:@hexagon/croner@11.1.0";
 ```
 
 ### In a Webpage Using the UMD-module
@@ -46,14 +46,22 @@ To use Croner in a webpage, you can load it as a UMD module from a CDN:
 
 ## Rust
 
-Add `croner` to your `Cargo.toml`:
+Croner for Rust needs Rust 1.85 or later. Add `croner` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-croner = "4.0"
+croner = "5.0"
 ```
 
-`chrono` is the default date and time backend. To use `jiff` instead, disable the default features: `croner = { version = "4.0", default-features = false, features = ["jiff"] }`. See [croner-rust](https://github.com/Hexagon/croner-rust) for usage.
+`chrono` is the default date and time backend. To use `jiff` 1.0 instead, disable the default features and keep `std`:
+
+```toml
+[dependencies]
+croner = { version = "5.0", default-features = false, features = ["std", "jiff"] }
+jiff = "1"
+```
+
+Leave out `std` to use croner in `no_std` environments (an allocator is still required). Coming from 4.x, see [MIGRATION.md](https://github.com/Hexagon/croner-rust/blob/main/MIGRATION.md). See [croner-rust](https://github.com/Hexagon/croner-rust) for usage.
 
 ## Python
 

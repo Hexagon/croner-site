@@ -2,17 +2,17 @@
   "croner": {
     "url": "https://github.com/Hexagon/croner",
     "branch": "master",
-    "synced": "bcce8667c9c9a95b9d880188543f9f5b70a23592"
+    "synced": "e4fb04105c9f9ee365b4762bac07d634cb814054"
   },
   "croner-rust": {
     "url": "https://github.com/Hexagon/croner-rust",
     "branch": "main",
-    "synced": "b46f331be4989d9b6b4ccf05a991788720a5d5e7"
+    "synced": "3d722b452a969a47874f629591d8200acc9391c2"
   },
   "croner-py": {
     "url": "https://github.com/Hexagon/croner-py",
     "branch": "main",
-    "synced": "e75e5198d96050a1ec0ab2c812b7837863663b05"
+    "synced": "3b7aedf4ae72dc6a7cb5b99f9b22072867fbde30"
   },
   "croner-dotnet": {
     "url": "https://github.com/Hexagon/croner-dotnet",
@@ -22,6 +22,6 @@
   "croner-cpp": {
     "url": "https://github.com/Hexagon/croner-cpp",
     "branch": "main",
-    "synced": "d91427485ad3f9581b9502ca7838aa0ca59263e1"
+    "synced": "8330f4b79ddaebbfbd91fc03dc09584992e4e9d5"
   }
 }
