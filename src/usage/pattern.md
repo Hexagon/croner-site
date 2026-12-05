@@ -62,9 +62,9 @@ All Croner implementations (JavaScript/TypeScript, Rust, Python, .NET and C++) u
 
 > [!NOTE]
 > - Weekday and month names are case-insensitive. Both `MON` and `mon` work.
-> - In Rust, Python and .NET a weekday or month name has to stand alone: `SUN6`, `JANFEB` and `*/FRI` are errors, while `MON-FRI/2`, `JAN,FEB` and `FRI#2` work. `SUN-SUN` is Sunday only.
-> - In Rust, Python and .NET, `L` and `LW` can be combined in a day-of-month list: `L,LW` runs on the last day and on the last weekday of the month.
-> - In Rust, Python and .NET, with Quartz weekday numbering, a day-of-week range whose end is before its start wraps around the week: `SAT-SUN` is Saturday and Sunday, `FRI-MON` Friday to Monday. JavaScript rejects these.
+> - In JavaScript, Rust, Python and .NET a weekday or month name has to stand alone: `SUN6`, `JANFEB` and `*/FRI` are errors, while `MON-FRI/2`, `JAN,FEB` and `FRI#2` work. `SUN-SUN` is Sunday only.
+> - In JavaScript, Rust, Python and .NET, `L` and `LW` can be combined in a day-of-month list: `L,LW` runs on the last day and on the last weekday of the month.
+> - In JavaScript, Rust, Python and .NET, with Quartz weekday numbering, a day-of-week range whose end is before its start wraps around the week: `SAT-SUN` is Saturday and Sunday, `FRI-MON` Friday to Monday.
 > - When using `L` in the Day of Week field with a range, it affects all specified weekdays. For example, `5-6#L` means the last Friday and Saturday in the month.
 > - The `#` character specifies the "nth" weekday of the month. For example, `5#2` = second Friday, `MON#1` = first Monday.
 > - The `W` character operates within the current month and won't cross month boundaries. If the 1st is a Saturday, `1W` matches Monday the 3rd.

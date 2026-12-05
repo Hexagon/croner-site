@@ -71,7 +71,7 @@ Croner is available for several languages. All implementations use the same [pat
 
 | Language                  | Repository                                                  | Package                                                                                          | Evaluate | Schedule | Describe |
 |---------------------------|-------------------------------------------------------------|--------------------------------------------------------------------------------------------------|:--------:|:--------:|:--------:|
-| JavaScript / TypeScript   | [croner](https://github.com/Hexagon/croner)                 | [npm](https://www.npmjs.com/package/croner), [JSR](https://jsr.io/@hexagon/croner)               |    ✓     |    ✓     |          |
+| JavaScript / TypeScript   | [croner](https://github.com/Hexagon/croner)                 | [npm](https://www.npmjs.com/package/croner), [JSR](https://jsr.io/@hexagon/croner)               |    ✓     |    ✓     |    ✓     |
 | Rust                      | [croner-rust](https://github.com/Hexagon/croner-rust)       | [crates.io](https://crates.io/crates/croner)                                                     |    ✓     |          |    ✓     |
 | Python                    | [croner-py](https://github.com/Hexagon/croner-py)           | [PyPI](https://pypi.org/project/croner/)                                                         |    ✓     |    ✓     |    ✓     |
 | .NET                      | [croner-dotnet](https://github.com/Hexagon/croner-dotnet)   | [NuGet](https://www.nuget.org/packages/Croner)                                                   |    ✓     |    ✓     |    ✓     |
