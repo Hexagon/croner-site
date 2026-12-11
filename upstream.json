@@ -7,12 +7,12 @@
   "croner-rust": {
     "url": "https://github.com/Hexagon/croner-rust",
     "branch": "main",
-    "synced": "3d722b452a969a47874f629591d8200acc9391c2"
+    "synced": "adf2de8c8af25131608a9f34b7b6021174fa09bc"
   },
   "croner-py": {
     "url": "https://github.com/Hexagon/croner-py",
     "branch": "main",
-    "synced": "3b7aedf4ae72dc6a7cb5b99f9b22072867fbde30"
+    "synced": "672d06075e2a473e77ae3cbfbe9c426d1b26103b"
   },
   "croner-dotnet": {
     "url": "https://github.com/Hexagon/croner-dotnet",
