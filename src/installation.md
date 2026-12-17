@@ -50,14 +50,14 @@ Croner for Rust needs Rust 1.85 or later. Add `croner` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-croner = "5.0"
+croner = "5.1"
 ```
 
 `chrono` is the default date and time backend. To use `jiff` 1.0 instead, disable the default features and keep `std`:
 
 ```toml
 [dependencies]
-croner = { version = "5.0", default-features = false, features = ["std", "jiff"] }
+croner = { version = "5.1", default-features = false, features = ["std", "jiff"] }
 jiff = "1"
 ```
 
@@ -81,7 +81,7 @@ Croner for .NET targets .NET 8 and .NET 10:
 dotnet add package Croner
 ```
 
-Croner for .NET 1.0.0 is the first stable release. Coming from a 1.0.0 preview, see the [changelog](https://github.com/Hexagon/croner-dotnet/blob/main/CHANGELOG.md): 1.0.0-preview.2 renamed several members of preview.1 (for example `IterAfter` is now `GetNextOccurrences`), and 1.0.0 parses patterns more strictly.
+The current release is 1.2.0, see the [changelog](https://github.com/Hexagon/croner-dotnet/blob/main/CHANGELOG.md). Coming from a 1.0.0 preview, note that 1.0.0-preview.2 renamed several members of preview.1 (for example `IterAfter` is now `GetNextOccurrences`), and 1.0.0 parses patterns more strictly.
 
 See [croner-dotnet](https://github.com/Hexagon/croner-dotnet) for usage.
 
