@@ -95,6 +95,7 @@ The JavaScript version also:
 *   Works in Node.js >=18.0 (both require and import), Deno >=2.0 and Bun >=1.0.0.
 *   Works in browsers as standalone, UMD or ES-module.
 *   Includes [TypeScript](https://www.typescriptlang.org/) typings.
+*   Validates a pattern without creating a job, with the field and value of an error ([`Cron.validate()`](/usage/basics/#validating-a-pattern)).
 *   Supports asynchronous functions.
 *   Is thoroughly tested and relied upon by well-known projects such as [pm2](https://github.com/unitech/pm2), [Uptime Kuma](https://github.com/louislam/uptime-kuma), [ZWave JS](https://github.com/zwave-js/zwave-js-ui) and [TrueNAS](https://github.com/truenas/webui).
 

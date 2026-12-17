@@ -33,7 +33,7 @@ const { Cron } = require("croner");
 For Deno, import Croner from JSR:
 
 ```ts
-import { Cron } from "jsr:@hexagon/croner@11.1.0";
+import { Cron } from "jsr:@hexagon/croner@11.2.0";
 ```
 
 ### In a Webpage Using the UMD-module
