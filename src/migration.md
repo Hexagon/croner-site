@@ -160,9 +160,26 @@ the recommendation in OCPS 1.4 §4.3.1, see [Pattern](https://croner.56k.guru/us
 * Fixed-time jobs in a DST overlap run once, at the first occurrence, as in 10.x.
 * `nextRun()`, `previousRuns()` and `enumerate()` move in real time, also when started from inside
   a repeated hour.
-* `dayOffset` shifts the run time by whole days of 24 hours, also when that run time was moved by a
-  DST gap. In America/New_York, `0 30 2 * * *` with `dayOffset: -1` moves the March 8 2026 match
-  to 3:00 AM EDT, after the gap, and runs 24 hours earlier: 2:00 AM EST on March 7, not 2:30 AM.
+* `dayOffset` moves a run by calendar days at the same wall clock time, and the DST rules apply on
+  the day it runs (since 11.2.0). In 11.0 and 11.1 it moved runs by whole days of 24 hours, so they
+  were an hour off when the move crossed a DST change.
+
+### Changes in 11.2
+
+11.2.0 adds `Cron.validate()` and fixes bugs. A few fixes change behavior that code may rely on:
+
+* **Completed jobs stop by themselves.** A one-off job after its run, a job whose `maxRuns` are
+  used up and a job past `stopAt` are stopped and removed from `scheduledJobs`. `isStopped()` is
+  then `true` and `resume()` returns `false`. The name can be used again, so code that looks a job
+  up in `scheduledJobs` by name before creating it will create and run it again.
+* **Stepped ranges must stay within the field**, as OCPS 1.0 requires. `1-60/10 * * * *` and
+  `0 1-24/2 * * *` were accepted and now throw a `RangeError`. Use the field's maximum instead
+  (`1-59/10`, `1-23/2`).
+* **`dayOffset` counts calendar days**, so runs no longer move an hour around DST changes.
+* **`interval` over 30 seconds** now runs `interval` seconds apart. `interval: 45` ran every 60
+  seconds before.
+* **An ISO 8601 date with a day past the end of its month**, such as `2026-02-30T09:00:00`, throws
+  instead of rolling over into the next month.
 
 ## Switching from Cron
 

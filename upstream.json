@@ -2,7 +2,7 @@
   "croner": {
     "url": "https://github.com/Hexagon/croner",
     "branch": "master",
-    "synced": "e4fb04105c9f9ee365b4762bac07d634cb814054"
+    "synced": "b10910b20d2ebea450b9bb525c3644e6b39e1d32"
   },
   "croner-rust": {
     "url": "https://github.com/Hexagon/croner-rust",

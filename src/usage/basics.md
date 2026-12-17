@@ -45,7 +45,7 @@ job.previousRun( );         // Get a Date object showing when the previous job w
 job.match( date );     // Check if a Date object or date string matches the cron pattern (true or false).
 
 job.isRunning();     // Indicates if the job is scheduled and not paused or killed (true or false).
-job.isStopped();     // Indicates if the job is permanently stopped using `stop()` (true or false).
+job.isStopped();     // Indicates if the job is permanently stopped (true or false).
 job.isBusy();         // Indicates if the job is currently busy doing work (true or false).
 
 job.getPattern();     // Returns the original cron pattern string, or undefined for date-based jobs
@@ -80,6 +80,25 @@ job.resume();      // Resume trigger
 job.stop();        // Stop the job completely. It is not possible to resume after this.
                    // Note that this also removes named jobs from the exported `scheduledJobs` array.
 ```
+
+A job also stops by itself when it is done: a one-off job after its run, a job whose `maxRuns` are
+used up, and a job past `stopAt`. It is then removed from `scheduledJobs` and `isStopped()` returns
+`true`.
+
+## Validating a pattern
+
+`Cron.validate()` checks a pattern, or a one-off date, without creating a job. It takes the same
+options as `new Cron()`, also checks the timezone, and never throws:
+
+```ts
+Cron.validate("0 0 * * MON-FRI");  // { valid: true }
+Cron.validate("0 0 32 * *");       // { valid: false, message: "CronPattern: Invalid value for day: 32", field: "day", value: "32" }
+Cron.validate("0 0 * * *", { timezone: "Mars/Olympus" }); // { valid: false, message: "CronDate: Failed to convert date to timezone 'Mars/Olympus'. ..." }
+```
+
+When the error is about one field, `field` names it (`second`, `minute`, `hour`, `day`, `month`,
+`dayOfWeek` or `year`) and `value` is that field as written. Errors thrown by `new Cron()` for an
+invalid pattern have the same `field` and `value`.
 
 ## Properties
 

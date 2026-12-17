@@ -212,7 +212,9 @@ if (job.nextRun() === null) {
 If you provide a name for the job using the option { name: '...' }, a reference to the job will be stored in the exported array `scheduledJobs`. Naming a job makes it accessible throughout your application.
 
 > [!NOTE]
-> If a job is stopped using `.stop()`, it will be removed from the scheduledJobs array.
+> A job is removed from the scheduledJobs array when it is stopped using `.stop()`, and when it
+> completes (a one-off job after its run, `maxRuns` used up or past `stopAt`). The name can then
+> be used for a new job.
 
 
 ```ts
