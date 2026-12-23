@@ -92,12 +92,14 @@ scripts/upstream.sh          # what changed in the five repositories since last 
   own `# Heading` (`hide_title: true` is set for all pages in `src/_data.yaml`).
 - Link to other pages by URL (`/usage/pattern/`, `/usage/examples/#error-handling`); the build checks every
   internal link and fragment.
-- Callouts are GitHub alerts: a block quote starting with `> [!NOTE]` or `> [!WARNING]`.
+- Callouts are GitHub alerts: a block quote starting with `> [!NOTE]` or `> [!WARNING]`, styled by the theme.
 - Code tabs: code blocks inside `<div class="tabs" data-labels="JavaScript,Rust,...">` (with blank lines around
   them) become tabs, one label per block, as in the quick examples in `src/index.md`.
-- The layout is ombryt's `docs` theme. Additions are in `src/_includes/head.html` (stylesheet, tab script,
-  analytics), `src/_includes/footer.html`, `src/assets/croner.css` and `src/assets/croner.js`; the icon is
-  `src/favicon.svg`. Files in `src/` that are not Markdown are copied as they are; names starting with `_` are
+- The layout is ombryt's `docs` theme (ombryt 0.3.0 or later), used as it is. Additions are in
+  `src/theme/custom.css` (colors, intro links, code tabs; the theme loads it after its own stylesheet),
+  `src/_includes/head.html` (touch icon, tab script, analytics), `src/_includes/footer.html` and
+  `src/assets/croner.js`; the icon is `src/favicon.svg`. The overview's `<title>` is `seo_title` in
+  `src/index.md`. Files in `src/` that are not Markdown are copied as they are; names starting with `_` are
   skipped. The build also writes `search.json` and `sitemap.xml`.
 - `_site/` and `.upstream/` (clones made by `scripts/upstream.sh`) are ignored by git.
 
