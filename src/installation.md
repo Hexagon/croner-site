@@ -81,7 +81,7 @@ Croner for .NET targets .NET 8 and .NET 10:
 dotnet add package Croner
 ```
 
-The current release is 1.2.0, see the [changelog](https://github.com/Hexagon/croner-dotnet/blob/main/CHANGELOG.md). Coming from a 1.0.0 preview, note that 1.0.0-preview.2 renamed several members of preview.1 (for example `IterAfter` is now `GetNextOccurrences`), and 1.0.0 parses patterns more strictly.
+The current release is 1.2.2, see the [changelog](https://github.com/Hexagon/croner-dotnet/blob/main/CHANGELOG.md). Coming from a 1.0.0 preview, note that 1.0.0-preview.2 renamed several members of preview.1 (for example `IterAfter` is now `GetNextOccurrences`), and 1.0.0 parses patterns more strictly.
 
 See [croner-dotnet](https://github.com/Hexagon/croner-dotnet) for usage.
 

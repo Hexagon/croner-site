@@ -1,0 +1,14 @@
+/* Loaded after ombryt's docs theme (src/theme/custom.css): Croner's colors, the code tabs on the overview and its intro links.
+   Callouts (> [!NOTE]) are styled by the theme. */
+:root { --accent: #15824a; }
+@media (prefers-color-scheme: dark) { :root { --accent: #4cc38a; } }
+
+.lead { font-size: 1.2rem; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.links a { border: 1px solid var(--line); border-radius: var(--radius-small); padding: 0.3rem 0.75rem; text-decoration: none; }
+
+.tab-bar { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 1rem; }
+.tab-bar button { font: inherit; font-size: 0.9em; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius-small) var(--radius-small) 0 0; background: transparent; color: var(--muted); cursor: pointer; }
+.tab-bar button[aria-selected="true"] { background: var(--code-bg); color: var(--fg); position: relative; z-index: 1; box-shadow: 0 1px 0 var(--code-bg); }
+.tabs.ready pre { margin-top: 0; border-top-left-radius: 0; }
+.tabs.ready pre[hidden] { display: none; }

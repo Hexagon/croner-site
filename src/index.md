@@ -1,5 +1,7 @@
 ---
-title: "Overview"
+title: "Croner"
+nav_title: "Overview"
+seo_title: "Croner: cron for JavaScript, TypeScript, Rust, Python, .NET and C++"
 nav_order: 0
 ---
 
