@@ -2,6 +2,8 @@
 title: "Croner"
 nav_title: "Overview"
 seo_title: "Croner: cron for JavaScript, TypeScript, Rust, Python, .NET and C++"
+metas:
+  title: "=seo_title"
 nav_order: 0
 ---
 
