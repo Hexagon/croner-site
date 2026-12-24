@@ -181,6 +181,20 @@ the recommendation in OCPS 1.4 §4.3.1, see [Pattern](https://croner.56k.guru/us
 * **An ISO 8601 date with a day past the end of its month**, such as `2026-02-30T09:00:00`, throws
   instead of rolling over into the next month.
 
+11.2.1 fixes bugs. Some of the fixes change what these methods return:
+
+* **`interval` with `startAt`**: `nextRun(date)`, `nextRuns(n, date)`, `msToNext(date)`,
+  `enumerate(date)` and `previousRuns()` return the runs counted from `startAt`, as the scheduler
+  runs them, instead of counting the interval from the given date.
+* **`interval` without `startAt`**: `nextRun()` and `msToNext()` without a date count from the last
+  run instead of from now.
+* **`nextRuns(n)` without a date** starts from now, like `nextRun()`, instead of from the last run.
+* **`describe()`** lists the values of a step that does not divide its field (`*/21` minutes reads
+  "At minute 0, 21, and 42 past every hour."), and reads a full range such as `1-31` or `0-6` like `*`.
+* **`Cron.validate()`** returns `{ valid: false }` for options that are not an object.
+* **An ISO 8601 string with an expanded year** and no offset, such as `+002026-01-01T12:00:00`, is
+  read as local time in the job's timezone, like `2026-01-01T12:00:00`.
+
 ## Switching from Cron
 
 If you're currently using the cron package and want to migrate to Croner, the following steps can guide you:

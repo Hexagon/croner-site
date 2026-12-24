@@ -53,6 +53,9 @@ job.getOnce();     // Returns the original run-once date (Date or null)
 job.describe( /*optional*/ language ); // Describe the pattern in words, or undefined for date-based jobs
 ```
 
+> [!NOTE]
+> With the `interval` option and no `startAt`, `startFromDate` counts as the previous run: the next run is at least `interval` seconds after it. `nextRun(job.currentRun())` gives the run after the last one, while `nextRun(new Date())` gives the first match at least `interval` seconds from now, not the first match from now. With `startAt` as well, the runs are counted from `startAt`, and `startFromDate` gives the first of them after the date. `previousRuns(n, referenceDate)` then gives the last of them before the date.
+
 ### Describing a pattern
 
 `job.describe()` returns a description of the pattern in English, such as `"At 12:00, on Monday,
