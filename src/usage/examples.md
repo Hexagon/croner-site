@@ -87,6 +87,45 @@ for (const date of finite.enumerate(start)) {
 }
 ```
 
+## Resume an hourly report after a restart
+
+Save the UTC end time of the last completed report. On startup, recreate the schedule and ask
+`nextRun(lastEnd)` for the first occurrence after it. Without a callback, Croner calculates dates
+without starting a timer.
+
+```ts
+import { Cron } from "croner";
+
+const events = [
+    new Date("2026-11-01T04:30:00Z"),
+    new Date("2026-11-01T05:00:00Z"),
+    new Date("2026-11-01T05:15:00Z"),
+];
+
+function nextReport(lastEnd, through) {
+    const hourly = new Cron("0 * * * *", { timezone: "America/New_York" });
+    const end = hourly.nextRun(lastEnd);
+    if (!end || end > through) return;
+
+    const count = events.filter(at => lastEnd <= at && at < end).length;
+    return { end: end.toISOString(), count };
+}
+
+const through = new Date("2026-11-01T06:00:00Z");
+const first = nextReport(new Date("2026-11-01T04:00:00Z"), through);
+if (first) {
+    console.log(first); // { end: "2026-11-01T05:00:00.000Z", count: 1 }
+    // Resume from the saved end after the first report succeeds.
+    console.log(nextReport(new Date(first.end), through));
+    // { end: "2026-11-01T06:00:00.000Z", count: 2 }
+}
+```
+
+Both reports end at 1 AM in New York when the clocks go back. The hourly pattern runs twice
+during that hour. A fixed daily pattern (`0 1 * * *`) runs only at the first 1 AM by default.
+Use the UTC end as the unique key for each report in this series. Save the result and its
+end in the same transaction. A retry can then start from the last completed report.
+
 ## Get run-once date
 
 ```ts
