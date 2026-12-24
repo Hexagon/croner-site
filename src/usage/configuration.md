@@ -16,7 +16,7 @@ nav_order: 2
 | timezone     | undefined      | String         | Timezone in Europe/Stockholm format   |
 | startAt      | undefined      | String\|Date   | Date, or ISO 8601 formatted datetime (2021-10-17T23:43:00)<br>in local time (according to the timezone or utcOffset option if passed). Inclusive, a run exactly at startAt is included (except when `interval` is set) |
 | stopAt       | undefined      | String\|Date   | Date, or ISO 8601 formatted datetime (2021-10-17T23:43:00)<br>in local time (according to the timezone or utcOffset option if passed). Exclusive, a run exactly at stopAt is not included |
-| interval     | 0              | Number         | Minimum number of seconds between triggers. |
+| interval     | 0              | Number         | Minimum number of seconds between triggers. Without `startAt`, a date passed to `nextRun()`, `nextRuns()`, `msToNext()` or `enumerate()` counts as the previous run, see [Status](/usage/basics/#status). |
 | paused       | false          | Boolean        | If the job should be paused from start. |
 | context      | undefined      | Any            | Passed as the second parameter to triggered function |
 | domAndDow    | false          | boolean        | Combine day-of-month and day-of-week using true = AND, false = OR (default) |
