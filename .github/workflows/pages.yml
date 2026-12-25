@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the whole history, for "Last updated"
 
       - name: Setup Pages
         if: github.ref == 'refs/heads/main'

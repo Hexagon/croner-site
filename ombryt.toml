@@ -12,6 +12,7 @@ author = { name = "Hexagon", url = "https://github.com/Hexagon" }
 src = "src"
 out = "_site"
 theme = "docs"
+repo_url = "https://github.com/Hexagon/croner-site/blob/main"  # for "Edit this page"
 strict_links = true
 
 [metas]
