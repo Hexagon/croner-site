@@ -1,6 +1,6 @@
 ---
 title: "Comparison (JavaScript)"
-description: "How Croner for JavaScript compares with cronosjs, node-cron, cron and node-schedule: platforms, time zones, error handling and pattern syntax."
+description: "How Croner for JavaScript compares with cron, node-cron, node-schedule and cronosjs: runtimes, dependencies, scheduling features and pattern syntax."
 nav_title: Comparison
 parent: Usage (JavaScript)
 nav_order: 4
@@ -10,38 +10,55 @@ nav_order: 4
 
 ---
 
-In this comparison, we outline the key differences between Croner for JavaScript and four other popular scheduling libraries: cronosjs, node-cron, cron, and node-schedule. The libraries are compared across various features such as platform compatibility, functionality, error handling, and Typescript support.
+This page compares Croner for JavaScript with four other cron libraries on npm: cron, node-cron, node-schedule and
+cronosjs. The versions compared are croner 11.2.1, cron 5.0.1, node-cron 4.6.2, node-schedule 2.1.2 and cronosjs 1.7.1.
+The pattern rows were checked by running each library, and the other rows come from each library's types and
+documentation (December 2026).
 
-The table below provides a brief overview of each library's features.
+## Packages
 
-|                           | croner              | cronosjs            | node-cron | cron                      | node-schedule       |
-|---------------------------|:-------------------:|:-------------------:|:---------:|:-------------------------:|:-------------------:|
-| **Platforms**             |                     |                     |           |                           |                     |
-| Node.js (CommonJS)        |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| Browser (ESMCommonJS)     |          ✓          |          ✓          |           |                           |                     |
-| Deno (ESM)                |          ✓          |                     |           |                           |                     |
-| **Features**              |                     |                     |           |                           |                     |
-| Over-run protection       |          ✓          |                     |           |                           |                     |
-| Error handling            |          ✓          |                     |           |                           |          ✓          |
-| Typescript typings        |          ✓          |         ✓            |           |            ✓              |                     |
-| Unref timers (optional)   |          ✓          |                     |           |          ✓                |                     |
-| dom-OR-dow*                |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| dom-AND-dow* (optional)    |          ✓          |                     |           |                           |                     |
-| Next run                  |          ✓          |          ✓          |           |           ✓               |          ✓          |
-| Next n runs               |          ✓          |          ✓          |           |           ✓               |                     |
-| Timezone                  |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| Minimum interval          |          ✓          |                     |           |                           |                     |
-| Controls (stop/resume)    |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| Range (0-13)              |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| Stepping (*/5)            |          ✓          |          ✓          |     ✓     |           ✓               |          ✓          |
-| Seconds field (OCPS 1.2)  |          ✓          |                     |           |                           |                     |
-| Year field (OCPS 1.2)     |          ✓          |                     |           |                           |                     |
-| Last day of month (L)     |          ✓          |          ✓          |           |                           |                     |
-| Nth weekday of month (#)  |          ✓          |          ✓          |           |                           |                     |
-| Nearest weekday (W)       |          ✓          |                     |           |                           |                     |
-| AND logic modifier (+)    |          ✓          |                     |           |                           |                     |
+|                                     | croner                       | cron      | node-cron | node-schedule              | cronosjs         |
+|-------------------------------------|:----------------------------:|:---------:|:---------:|:--------------------------:|:----------------:|
+| Weekly downloads (npm)\*            | 17.9M                        | 10.2M     | 7.3M      | 4.2M                       | 80K              |
+| Dependencies                        | 0                            | 1 (luxon) | 0         | 3                          | 0                |
+| TypeScript types included           | ✓                            | ✓         | ✓         | `@types/node-schedule`     | ✓                |
+| Runtimes in the documentation       | Node.js, Deno, Bun, browsers | Node.js   | Node.js   | Node.js                    | Node.js, browsers |
+
+\* npm downloads for 18 to 24 December 2026.
+
+## Scheduling
+
+|                                     | croner              | cron                | node-cron       | node-schedule   | cronosjs |
+|-------------------------------------|:-------------------:|:-------------------:|:---------------:|:---------------:|:--------:|
+| Time zones                          | ✓                   | ✓                   | ✓               | ✓               | ✓        |
+| Overrun protection                  | `protect`           | `waitForCompletion` | `noOverlap`     |                 |          |
+| Error handling                      | `catch`             | `errorHandler`      | `execution:failed` event | `error` event |  |
+| Unref timers (optional)             | `unref`             | `unrefTimeout`      | `unref()`       |                 |          |
+| Next run                            | ✓                   | ✓                   | ✓               | ✓               | ✓        |
+| Next n runs                         | ✓                   | ✓                   | ✓               |                 | ✓        |
+| Previous runs                       | ✓                   |                     |                 |                 |          |
+| Check if a date matches             | ✓                   |                     | ✓               |                 |          |
+| Minimum interval between runs       | ✓                   |                     |                 |                 |          |
+
+## Pattern syntax
+
+|                                     | croner              | cron      | node-cron | node-schedule | cronosjs |
+|-------------------------------------|:-------------------:|:---------:|:---------:|:-------------:|:--------:|
+| Seconds field                       | ✓                   | ✓         | ✓         | ✓             | ✓        |
+| Year field                          | ✓                   |           |           |               | ✓        |
+| Last day of month (`L`)             | ✓                   |           | ✓         | ✓             | ✓        |
+| Last weekday of month (`5L`)        | ✓ (also `5#L`)      |           | ✓         | ✓             | ✓        |
+| Nth weekday of month (`5#2`)        | ✓                   |           | ✓         | ✓             | ✓        |
+| Nearest weekday (`15W`, `LW`)       | ✓                   |           | ✓         |               | ✓        |
+| `?` as an alias for `*`             | ✓                   |           | ✓         | ✓             | ✓        |
+| Day of month and day of week*       | OR, AND with `+` or `domAndDow` | OR | AND | OR       | OR       |
+
+\* With both fields set, as in `0 0 13 * FRI`: OR runs on the 13th and on every Friday, AND only on Friday the 13th.
+Standard cron (Vixie cron) and [OCPS](https://github.com/open-source-cron/ocps) use OR. Croner's `+` modifier
+(`0 0 13 * +FRI`) or the option `domAndDow: true` gives AND.
 
 > [!NOTE]
-> **DOM and DOW?**<br>
-> DOM stands for Day of Month, and DOW stands for Day of Week.
+> All five libraries reject out-of-range values such as `0 0 32 * *` and `1-60/10 * * * *`. cronosjs has had no
+> release since 2022.
 
+See [Migration](/migration/) for how to move from cron or node-cron to Croner.
