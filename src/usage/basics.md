@@ -1,5 +1,6 @@
 ---
 title: "Basics"
+description: "Create, pause, resume and stop cron jobs with Croner in JavaScript and TypeScript, get the next and previous runs, and validate or describe a pattern."
 parent: Usage (JavaScript)
 nav_order: 1
 ---

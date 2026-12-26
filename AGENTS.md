@@ -57,7 +57,7 @@ anything that matters for the site into the pages above.
      language" table and that the README anchors it links to still exist. Say which implementations
      support a change rather than describing it as universal;
    - croner (JavaScript) only: the usage, comparison and migration pages. croner may still keep copies of
-     these in its `docs/`; carry over changes made there. A new page needs `title`, `nav_order` and
+     these in its `docs/`; carry over changes made there. A new page needs `title`, `description`, `nav_order` and
      `parent` front matter to be placed in the sidebar.
    Internal changes (tests, refactoring, CI) need nothing on the site.
 
@@ -86,7 +86,7 @@ ombryt build --strict        # to _site/; --strict fails on broken internal link
 scripts/upstream.sh          # what changed in the five repositories since last sync (--diff, --update)
 ```
 
-- Every page in `src/` has front matter: `title`, and `nav_order` and `parent` (the `title` of the page it is
+- Every page in `src/` has front matter: `title`, `description` (120 to 160 characters), and `nav_order` and `parent` (the `title` of the page it is
   under) to place it in the sidebar. `nav_title` is a shorter label for the sidebar and the previous/next links,
   and `nav_exclude: true` leaves a page out. The order also gives the previous/next links. Pages start with their
   own `# Heading` (`hide_title: true` is set for all pages in `src/_data.yaml`).

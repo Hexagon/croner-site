@@ -1,5 +1,6 @@
 ---
 title: "Pattern"
+description: "Croner's cron pattern syntax: seconds and year fields, L, W, #, + and ?, nicknames, daylight saving time, and the matching options in each language."
 nav_order: 2
 ---
 

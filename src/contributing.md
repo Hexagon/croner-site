@@ -1,5 +1,6 @@
 ---
 title: "Contributing"
+description: "How to contribute to Croner: the repositories for JavaScript, Rust, Python, .NET and C++, where to report issues, and how to change and build this site."
 nav_order: 4
 ---
 
