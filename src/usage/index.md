@@ -1,5 +1,6 @@
 ---
 title: "Usage (JavaScript)"
+description: "Schedule functions with cron expressions in JavaScript and TypeScript using Croner, or get the next run of a pattern, with short examples to start from."
 nav_title: JavaScript
 nav_order: 3
 ---

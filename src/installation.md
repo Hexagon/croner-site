@@ -1,5 +1,6 @@
 ---
 title: "Installation"
+description: "Install Croner for JavaScript/TypeScript (Node.js, Bun, Deno, browser), Rust, Python, .NET or C++: package names, commands and supported versions."
 nav_order: 1
 ---
 

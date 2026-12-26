@@ -1,5 +1,6 @@
 ---
 title: "Comparison (JavaScript)"
+description: "How Croner for JavaScript compares with cronosjs, node-cron, cron and node-schedule: platforms, time zones, error handling and pattern syntax."
 nav_title: Comparison
 parent: Usage (JavaScript)
 nav_order: 4

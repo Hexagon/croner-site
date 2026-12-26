@@ -1,5 +1,6 @@
 ---
 title: "Sponsorship"
+description: "Support the development of Croner, the open source cron library, with a monthly or one-time sponsorship through GitHub Sponsors."
 nav_order: 5
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Migration (JavaScript)"
+description: "Upgrade Croner for JavaScript between major versions, from 4.x to 11.x, or switch to it from cron or node-cron. Breaking changes and code before and after."
 nav_title: Migration
 parent: Usage (JavaScript)
 nav_order: 5
