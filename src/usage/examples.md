@@ -3,6 +3,9 @@ title: "Examples"
 description: "Croner examples in JavaScript: find dates, list previous runs, schedule in a time zone, run once at a date, handle errors and prevent overlapping runs."
 parent: Usage (JavaScript)
 nav_order: 3
+# Addresses of the old JSDoc site (before 2023), which other sites still link to
+aliases:
+  - "/tutorial-EXAMPLES.html"
 ---
 
 # Examples

@@ -3,6 +3,13 @@ title: "Basics"
 description: "Create, pause, resume and stop cron jobs with Croner in JavaScript and TypeScript, get the next and previous runs, and validate or describe a pattern."
 parent: Usage (JavaScript)
 nav_order: 1
+# Addresses of the old JSDoc site (before 2023), which other sites still link to
+aliases:
+  - "/Cron.html"
+  - "/CronDate.html"
+  - "/global.html"
+  - "/croner.js.html"
+  - "/date.js.html"
 ---
 
 # Basic usage
