@@ -4,6 +4,9 @@ description: "Upgrade Croner for JavaScript between major versions, from 4.x to 
 nav_title: Migration
 parent: Usage (JavaScript)
 nav_order: 5
+# Addresses of the old JSDoc site (before 2023), which other sites still link to
+aliases:
+  - "/tutorial-MIGRATION.html"
 ---
 
 # Migration

@@ -3,6 +3,9 @@ title: "Configuration"
 description: "All options of Croner for JavaScript, with defaults: timezone, maxRuns, startAt, stopAt, interval, protect, catch, domAndDow, dayOffset, mode and more."
 parent: Usage (JavaScript)
 nav_order: 2
+# Addresses of the old JSDoc site (before 2023), which other sites still link to
+aliases:
+  - "/options.js.html"
 ---
 
 # Configuration
