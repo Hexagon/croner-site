@@ -199,6 +199,19 @@ the recommendation in OCPS 1.4 §4.3.1, see [Pattern](https://croner.56k.guru/us
 * **An ISO 8601 string with an expanded year** and no offset, such as `+002026-01-01T12:00:00`, is
   read as local time in the job's timezone, like `2026-01-01T12:00:00`.
 
+11.2.2 fixes bugs, mostly with `interval`. Some of the fixes change what these methods return:
+
+* **`interval` with `startAt`**: the interval counts from when a run was due, so a run that starts
+  late no longer makes the job skip the next one. The next run can then start less than `interval`
+  seconds after the late one.
+* **`interval` without `startAt`**: runs skipped by `pause()` or `protect` count as runs, in the
+  scheduler and in `nextRun()`, as they already did with `startAt`. After the clock is set back, the
+  job runs at the next match instead of standing still.
+* **`new CronDate(cronDate, tz)`** converts the date to `tz` instead of keeping the timezone of the
+  given `CronDate`.
+* **`pattern.year`** of a pattern with a wildcard year is a shared, frozen array and can no longer
+  be written to.
+
 ## Switching from Cron
 
 If you're currently using the cron package and want to migrate to Croner, the following steps can guide you:
